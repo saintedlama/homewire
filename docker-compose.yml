@@ -1,0 +1,25 @@
+services:
+  homewire:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: homewire:latest
+    container_name: homewire
+    restart: unless-stopped
+    # SECURITY NOTICE:
+    # - This server provides NO user authentication or access control.
+    # - Deploy ONLY inside a secured homelab/LAN or VPN, or keep it bound to
+    #   127.0.0.1 behind an authenticating HTTPS reverse proxy (e.g. Caddy,
+    #   Traefik, Nginx Proxy Manager, Authelia, Authentik, or Tailscale Serve).
+    # - All Access Point credentials and templates are stored exclusively in
+    #   your browser (frontend localStorage), never in this container.
+    ports:
+      - "127.0.0.1:7420:7420"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "7420"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

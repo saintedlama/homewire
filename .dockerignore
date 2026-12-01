@@ -1,0 +1,12 @@
+.git
+.gitignore
+.invincible.port
+.playwright-mcp
+node_modules
+frontend/node_modules
+frontend/dist
+homewire
+homewire.exe
+*.ini
+templates.json
+.homewire
