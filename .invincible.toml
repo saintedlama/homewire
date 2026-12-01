@@ -1,0 +1,17 @@
+[project]
+name = "homewire"
+
+[[process]]
+name = "proxy"
+cmd = "go run -tags dev ."
+port = 7420
+watch = ["server"]
+watch_include = ["*.go"]
+watch_debounce = "300ms"
+
+[[process]]
+name = "frontend"
+cmd = "node node_modules/vite/bin/vite.js --host 127.0.0.1"
+cwd = "./frontend"
+port = 5173
+depends_on = ["proxy"]

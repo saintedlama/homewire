@@ -1,0 +1,21 @@
+# Node / pnpm
+node_modules/
+dist/
+frontend/node_modules/
+frontend/dist/
+
+# Compiled Go binaries & test outputs
+/homewire
+/homewire.exe
+/bin/
+coverage.out
+report.xml
+
+# Invincible runtime port file
+.invincible.port
+
+# Local secrets & user data
+config.ini
+*.ini
+templates.json
+.homewire/

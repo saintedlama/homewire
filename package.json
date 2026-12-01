@@ -1,0 +1,18 @@
+{
+  "name": "homewire",
+  "version": "0.2.0",
+  "description": "Vue 3 smart-home UI for Homematic IP Access Points with a self-contained Go gateway",
+  "type": "module",
+  "packageManager": "pnpm@11.14.0",
+  "scripts": {
+    "dev": "invincible",
+    "dev:proxy": "go run -tags dev .",
+    "build:frontend": "pnpm --dir frontend run build",
+    "build:server": "go build .",
+    "build": "pnpm run build:frontend && pnpm run build:server",
+    "start": "go run .",
+    "test:server": "go test -tags dev ./...",
+    "test:frontend": "node --test frontend/tests/*.test.ts",
+    "test": "pnpm run test:server && pnpm run test:frontend"
+  }
+}
