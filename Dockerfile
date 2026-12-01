@@ -10,7 +10,7 @@ COPY frontend/ ./
 RUN pnpm run build
 
 # Stage 2: Compile the self-contained Go server with embedded frontend/dist
-FROM golang:1.24-alpine AS backend-builder
+FROM golang:1.26-alpine AS backend-builder
 WORKDIR /app
 COPY go.mod main.go embed_prod.go embed_dev.go ./
 COPY server/ ./server/
