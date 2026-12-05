@@ -29,7 +29,7 @@ A **Vue 3** web UI for visually configuring, copying, and templating heating pro
 
 ## Homelab Deployment with Docker & Docker Compose
 
-[`Dockerfile`](Dockerfile) builds the Vue 3 frontend with `pnpm`, embeds it into the static Go binary, and runs as an unprivileged Alpine container (`read_only: true`, zero volumes needed because all credentials live in the browser frontend). Multi-arch images (`linux/amd64`, `linux/arm64`) are published to GHCR on release via [`.github/workflows/publish.yml`](.github/workflows/publish.yml).
+[`Dockerfile`](Dockerfile) builds the Vue 3 frontend with `pnpm`, embeds it into the static Go binary, and runs as an unprivileged Alpine container (`read_only: true`, zero volumes needed because all credentials live in the browser frontend). Multi-arch images (`linux/amd64`, `linux/arm64`) are published to GHCR on release via [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
 ```bash
 # Build and start in the background (binds 127.0.0.1:7420 by default)
