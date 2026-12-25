@@ -1,6 +1,7 @@
 package server
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -108,6 +109,33 @@ func TestHealthAndEmbeddedSPAFallback(t *testing.T) {
 	defer assetResp.Body.Close()
 	if assetResp.StatusCode != http.StatusOK {
 		t.Fatalf("asset status = %d, want 200", assetResp.StatusCode)
+	}
+}
+
+func TestStaticFaviconIsServed(t *testing.T) {
+	favicon := []byte{0x00, 0x00, 0x01, 0x00, 0x01, 0x00}
+	memFS := fstest.MapFS{
+		"index.html":  {Data: []byte("<!doctype html><html><body>SPA SHELL</body></html>")},
+		"favicon.ico": {Data: favicon},
+	}
+
+	srv := httptest.NewServer(NewHandler(Options{
+		Quiet:    true,
+		StaticFS: memFS,
+	}))
+	defer srv.Close()
+
+	resp, err := http.Get(srv.URL + "/favicon.ico")
+	if err != nil {
+		t.Fatalf("GET /favicon.ico: %v", err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("status = %d, want 200", resp.StatusCode)
+	}
+	body, _ := io.ReadAll(resp.Body)
+	if !bytes.Equal(body, favicon) {
+		t.Fatalf("favicon body = %q, want %q", body, favicon)
 	}
 }
 
