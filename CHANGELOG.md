@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/saintedlama/homewire/compare/v1.0.0...v1.0.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* serve favicon from embedded frontend bundle ([#6](https://github.com/saintedlama/homewire/issues/6)) ([e2a30bb](https://github.com/saintedlama/homewire/commit/e2a30bbde7f8d07722d27740c4e6b44ce8641406))
+
 ## 1.0.0 (2026-12-05)
 
 
